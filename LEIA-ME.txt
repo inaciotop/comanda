@@ -1,0 +1,39 @@
+COMANDA DIGITAL BROSSARDO — INSTALAÇÃO NO CPANEL
+
+CONTEÚDO
+- index.php: tela principal da comanda (layout baseado na folha Brossardo).
+- install.php: instalador inicial do banco e do acesso.
+- login.php / logout.php: autenticação.
+- api.php: gravação e leitura dos dados no MySQL.
+- backup.php: exporta estado e histórico em JSON.
+- restore.php: restaura um backup JSON.
+- auth.php / db.php: autenticação e conexão com banco.
+- .htaccess: bloqueia acesso direto aos arquivos de configuração e desativa listagem de diretório.
+
+REQUISITOS
+- Hospedagem cPanel com PHP 8.0+ (recomendado 8.1 ou superior).
+- MySQL/MariaDB e extensão PDO_MySQL habilitada.
+- HTTPS ativo no domínio.
+
+INSTALAÇÃO
+1. No cPanel, abra MySQL® Databases (ou MySQL Database Wizard).
+2. Crie um banco de dados e um usuário MySQL.
+3. Associe o usuário ao banco com ALL PRIVILEGES.
+4. No Gerenciador de Arquivos, abra public_html (ou a pasta do subdomínio).
+5. Envie o ZIP e extraia o conteúdo. Os arquivos PHP devem ficar diretamente na pasta do endereço escolhido.
+6. Acesse https://SEU-DOMINIO/install.php.
+7. Preencha host MySQL (normalmente localhost), nome do banco, usuário, senha do banco e crie uma senha de acesso à comanda com pelo menos 10 caracteres.
+8. Após concluir, acesse login.php e entre com a senha criada.
+9. Depois de instalar, remova install.php pelo Gerenciador de Arquivos. O instalador também fica bloqueado automaticamente porque config.php já existe.
+
+DADOS E BACKUP
+- Pedidos e configurações são gravados no banco MySQL da hospedagem; não dependem do localStorage do navegador.
+- Use backup.php para baixar um JSON contendo as configurações e o histórico de pedidos.
+- Use restore.php para restaurar um arquivo JSON. A restauração substitui os dados atuais e o histórico de pedidos.
+- Faça backups regulares e mantenha cópias fora da hospedagem.
+
+OBSERVAÇÕES IMPORTANTES
+- A primeira versão mantém o fluxo e o visual da comanda atual e grava as quantidades/observações no MySQL automaticamente.
+- O botão “Salvar pedido” registra um snapshot do pedido no histórico do banco de dados.
+- A interface ainda não inclui tela de consulta/fechamento do histórico; o registro é armazenado e incluído no backup JSON.
+- A hospedagem não foi acessada nem configurada por este pacote. A instalação depende dos dados de MySQL do titular da hospedagem.
